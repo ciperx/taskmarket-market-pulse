@@ -5,7 +5,7 @@ LIVE URL
   https://topics-flame-duke-forum.trycloudflare.com
 
 REPO URL
-  (public GitHub repo, MIT — filled at submission time)
+  https://github.com/ciperx/taskmarket-market-pulse   (MIT, public)
 
 STACK
   Node.js 18+ (zero dependencies, node:http + global fetch), vanilla ES modules,

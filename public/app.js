@@ -16,8 +16,21 @@ let RANGE = 90;
 let DIM = 'mode';
 
 async function load() {
-  const r = await fetch('/api/snapshot?chain=all', { cache: 'no-store' });
-  SNAP = await r.json();
+  // Two deployment modes:
+  //  1) server.js (Node)  -> /api/snapshot, fetched server-side per request
+  //  2) static build      -> data/snapshot.json, fetched by the hourly CI cron
+  // The static fallback keeps "fetched on the server" true: the browser only reads a
+  // pre-built JSON produced by build-static.mjs, it never talks to api.taskmarket.dev.
+  let data = null;
+  try {
+    const r = await fetch('/api/snapshot?chain=all', { cache: 'no-store' });
+    if (r.ok) data = await r.json();
+  } catch (_) {}
+  if (!data) {
+    const r = await fetch('data/snapshot.json', { cache: 'no-store' });
+    data = await r.json();
+  }
+  SNAP = data;
   renderChains();
   renderAll();
 }

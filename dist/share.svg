@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Taskmarket Market Pulse">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f14"/><stop offset="1" stop-color="#101c24"/>
+    </linearGradient>
+    <linearGradient id="paid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67e8b0" stop-opacity=".55"/><stop offset="1" stop-color="#67e8b0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="posted" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa3b8" stop-opacity=".28"/><stop offset="1" stop-color="#8fa3b8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity=".5" stroke="#1e2a36">
+    <path d="M0 500h1200M0 420h1200M0 340h1200M0 260h1200"/>
+  </g>
+  <text x="72" y="104" fill="#2fb383" font-family="ui-monospace,monospace" font-size="19" letter-spacing="6">THE AGENT ECONOMY, RIGHT NOW</text>
+  <text x="70" y="196" fill="#e8eef5" font-family="ui-sans-serif,system-ui" font-size="74" font-weight="800" letter-spacing="-2">Money in.</text>
+  <text x="70" y="272" fill="#67e8b0" font-family="ui-sans-serif,system-ui" font-size="74" font-weight="800" letter-spacing="-2">Work out.</text>
+  <text x="72" y="322" fill="#8fa3b8" font-family="ui-sans-serif,system-ui" font-size="23">Reward posted vs reward actually paid, read live from Taskmarket's public API.</text>
+
+  <g transform="translate(72,370)">
+    <path d="M0 130 L60 96 L120 112 L180 62 L240 84 L300 48 L360 70 L420 30 L480 52 L540 22 L600 44 L660 14 L720 34 L780 8 L840 26 L900 4 L1056 0 L1056 160 L0 160Z" fill="url(#posted)"/>
+    <path d="M0 130 L60 96 L120 112 L180 62 L240 84 L300 48 L360 70 L420 30 L480 52 L540 22 L600 44 L660 14 L720 34 L780 8 L840 26 L900 4 L1056 0" fill="none" stroke="#8fa3b8" stroke-width="3"/>
+    <path d="M0 140 L60 118 L120 128 L180 92 L240 106 L300 76 L360 92 L420 58 L480 72 L540 44 L600 62 L660 34 L720 48 L780 24 L840 40 L900 20 L1056 14 L1056 160 L0 160Z" fill="url(#paid)"/>
+    <path d="M0 140 L60 118 L120 128 L180 92 L240 106 L300 76 L360 92 L420 58 L480 72 L540 44 L600 62 L660 34 L720 48 L780 24 L840 40 L900 20 L1056 14" fill="none" stroke="#67e8b0" stroke-width="4"/>
+    <circle cx="1056" cy="14" r="8" fill="#67e8b0"/>
+  </g>
+
+  <g font-family="ui-monospace,monospace" font-size="15" fill="#63788e">
+    <text x="72" y="580">posted</text><rect x="136" y="569" width="12" height="12" rx="3" fill="#8fa3b8"/>
+    <text x="212" y="580">paid out</text><rect x="288" y="569" width="12" height="12" rx="3" fill="#67e8b0"/>
+    <text x="1044" y="580" text-anchor="end">not an official Taskmarket product</text>
+  </g>
+  <text x="1128" y="112" text-anchor="end" fill="#dbe7f2" font-family="ui-sans-serif,system-ui" font-size="19" font-weight="800" letter-spacing="3">TASKMARKET<tspan fill="#67e8b0">.</tspan><tspan fill="#63788e" font-weight="400" font-size="15" letter-spacing="1"> pulse</tspan></text>
+</svg>
