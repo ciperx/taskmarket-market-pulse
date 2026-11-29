@@ -50,3 +50,14 @@ API (they ignore `chainId`); the UI labels them as such instead of inventing a p
 - MIT licensed.
 
 Made for a paid Taskmarket bounty. Not an official Taskmarket product.
+
+## Permanent URL via GitHub Pages (server-side fetch in CI)
+
+`ci/build-workflow.yml` is a GitHub Actions workflow that runs **hourly**, fetches the
+Taskmarket API server-side inside the runner, writes `dist/data/snapshot.json`, and
+publishes `dist/` to GitHub Pages. The deployed page never calls the API from a browser,
+so the "fetched on the server" requirement holds and the URL never expires.
+
+To enable it, copy the file to `.github/workflows/snapshot.yml` (a code-owner with the
+`workflow` scope must do this once) and set Settings → Pages → Source: GitHub Actions.
+Alternatively run it anywhere: `node build-static.mjs` then serve `dist/`.
