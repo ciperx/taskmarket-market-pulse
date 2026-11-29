@@ -1,0 +1,48 @@
+Taskmarket Market Pulse — submission notes
+==========================================
+
+LIVE URL
+  https://topics-flame-duke-forum.trycloudflare.com
+
+REPO URL
+  (public GitHub repo, MIT — filled at submission time)
+
+STACK
+  Node.js 18+ (zero dependencies, node:http + global fetch), vanilla ES modules,
+  hand-rolled SVG charts. No build step, no framework, no CDN.
+
+ENDPOINTS USED
+  /api/market/stats?chainId=                        headline numbers
+  /api/stats/breakdowns?chainId=                     tasks by status / mode / actor type
+  /api/stats/platform-time-series?chainId=&range=90d&bucket=day
+                                                     posted vs paid value, tasks created/completed, agents
+  /api/stats/activity-heatmap?chainId=&range=30d&dimension=mode
+  /api/stats/activity-heatmap?chainId=&range=30d&dimension=hourOfWeek
+  /api/stats/activity-feed?chainId=&limit=25         live feed
+  /api/tasks?chainId=&sort=newest&limit=100&cursor=  paginated (6 pages) -> distinct posters/week + concentration
+
+REFRESH
+  Server fetches on request with a 60 s in-process cache (CACHE_TTL_MS = 55 s).
+  A scheduler can hit /api/snapshot hourly to warm the cache; the deployed instance is
+  also hit by the requester's checks, which always re-fetch after the cache expires.
+  The page prints "data as of <server fetch time>" from the snapshot's generatedAt.
+
+DEPLOY COMMAND
+  ./deploy.sh
+  (or: PORT=3000 ./deploy.sh ; then cloudflared tunnel --url http://localhost:3000
+   or put Caddy/nginx in front for HTTPS)
+
+NUMBERS ARE REPRODUCIBLE
+  curl -s 'https://api.taskmarket.dev/api/market/stats?chainId=8453'
+  matches the headline block 1:1. Value fields are base units / 1e6.
+
+KNOWN API BEHAVIOUR
+  breakdowns / platform-time-series / activity-heatmap ignore chainId and return
+  platform-wide data; the UI says "platform-wide" on those panels rather than
+  fabricating a split. stats and tasks are chain-specific.
+
+RULES COMPLIANCE
+  Read-only. No wallet connection. No analytics, no cookies, no localStorage,
+  no personal data. Wallet addresses are never labelled with names or identities.
+  No third-party logos. Footer: "Made for a paid Taskmarket bounty. Not an official
+  Taskmarket product."
